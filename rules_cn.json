@@ -1,0 +1,68 @@
+{
+  "_说明": "各地非居民用水超定额（超计划）累进加价规则。tiers 每项 [超出比例上限, 加收倍数]，上限为 null 表示以上全部；加收倍数是在正常水费之外按“基本水价”加收的倍数。某类别为 null 表示原文对该类别口径不清或不加价，见 notes。",
+  "rules": [
+    {
+      "id": "shanghai", "name": "上海市", "doc": "沪水务规范〔2020〕5号（沪水务规范〔2024〕2号延至 2029-07-31）",
+      "url": "https://swj.sh.gov.cn/gfxwj/20201113/b43a9fc5a6f044b583226c4394a6c6fe.html",
+      "effective": "2020-12-01", "period": "quarter", "carry": "none", "verified": "原文",
+      "tiers": {"general": [[0.2, 0.5], [0.5, 1.0], [null, 2.0]], "high": "general", "special": "general"},
+      "notes": ["以季度为计算周期，周期之间不累计、不结转（第五条）", "每年 12-31 前按用户报的各季度预测核定下年各季定额（第八条）", "未完成水平衡测试可扣减不超过 30% 年度定额（第七条）", "原文不分一般/特种行业，各区可自定分档"]
+    },
+    {
+      "id": "shijiazhuang", "name": "石家庄市主城区", "doc": "石家庄市主城区非居民用水超定额累进加价实施办法（2023-12-25 印发）",
+      "url": "https://fgw.sjz.gov.cn/columns/b6e35b62-c8fa-41a0-a3b1-50fa7b66baeb/202401/04/a344e7ca-7029-4b70-ad86-19c09773b551.html",
+      "effective": "2024-01-01", "period": "quarter", "carry": "surplus_forward", "verified": "原文",
+      "tiers": {"general": [[0.2, 1.5], [0.4, 2.0], [null, 3.0]], "high": [[0.2, 3.0], [0.4, 4.0], [null, 6.0]], "special": null},
+      "notes": ["按年核定、按季考核计费（第四条）", "季度内用水结余结转下一季度合并使用；超用水量不累计，下季度按正常季度量考核；跨年不结转", "季度一般平均分解，可按实际需求不平均分解（第六条）", "特种行业用户不实行累进加价", "high = 两高一剩行业"]
+    },
+    {
+      "id": "weihai", "name": "威海市区", "doc": "威发改发〔2025〕299号",
+      "url": "https://fgw.weihai.gov.cn/art/2026/1/4/art_81501_6550727.html",
+      "effective": "2026-02-01", "period": "year", "carry": "none", "verified": "原文",
+      "tiers": {"general": [[0.1, 1.0], [0.3, 2.0], [null, 3.0]], "high": [[0.1, 2.0], [0.3, 3.0], [null, 4.0]], "special": [[0.1, 3.0], [0.3, 4.0], [null, 5.0]]},
+      "notes": ["按年计费，供水企业核算征收", "基本水价 = 综合水价扣除水资源税和污水处理费后的部分", "high = 超单位产品能耗限额或污染物排放标准的“两高”企业"]
+    },
+    {
+      "id": "rongcheng", "name": "荣成市", "doc": "荣发改价格〔2026〕5号",
+      "url": "http://www.rongcheng.gov.cn/art/2026/5/15/art_104024_34011.html",
+      "effective": "2026-06-12", "period": "year", "carry": "none", "verified": "政策解读，标准与威海相同",
+      "tiers": {"general": [[0.1, 1.0], [0.3, 2.0], [null, 3.0]], "high": [[0.1, 2.0], [0.3, 3.0], [null, 4.0]], "special": [[0.1, 3.0], [0.3, 4.0], [null, 5.0]]},
+      "notes": ["加价标准与威海市区相同（按政策解读）"]
+    },
+    {
+      "id": "zibo", "name": "淄博市中心城区", "doc": "淄发改价格〔2025〕88号",
+      "url": "https://fgw.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13070_5fb3bcc7a40661f2aebb98a4/doc_694e51f369d516b4fac7a3ff.html",
+      "effective": "2026-01-01", "period": "year", "carry": "none", "verified": "原文",
+      "tiers": {"general": [[0.1, 1.0], [0.3, 2.0], [null, 3.0]], "high": "general", "special": null},
+      "notes": ["原则上以年度为周期核定", "只对基本水价加价，不含水资源税、污水处理费", "年用水 1 万 m³ 以上的由水行政主管部门核定定额（计划）", "文件不设“两高”类别；特种用水行业另有加价表述，口径请向当地供水企业核实后用 --rule-file 自定义"]
+    },
+    {
+      "id": "heyuan", "name": "河源市区", "doc": "河源市非居民用水实行超定额超计划累进加价制度（2026-05-09 印发，有效期 5 年）",
+      "url": "http://www.heyuan.gov.cn/zwgk/jdhy/zcjd/content/post_703172.html",
+      "effective": "2026-06-09", "period": "year", "carry": "none", "verified": "政策解读",
+      "tiers": {"general": [[0.2, 1.0], [0.4, 1.5], [null, 2.5]], "high": "general", "special": "general"},
+      "notes": ["计量和计费周期由征收部门确定，工具默认按年，请向供水企业核实", "以各类别自来水基本水价计算，不含污水处理费、垃圾处理费和各种附加", "原文不分一般/特种行业倍数"]
+    },
+    {
+      "id": "wujiaqu", "name": "新疆第六师五家渠市", "doc": "第六师五家渠市城镇居民生活用水阶梯式水价和非居民用水超定额累进加价管理办法（2026-04-30 公布）",
+      "url": "https://www.wjq.gov.cn/zwgk/zfxxgk/zc/zfwj/art/2026/art_8687e56b60ac4a4db8e96c4d5eeec9a1.html",
+      "effective": "2026-05-30", "period": "year", "carry": "none", "verified": "原文",
+      "tiers": {"general": [[0.2, 1.0], [0.4, 2.0], [null, 3.0]], "high": null, "special": "general"},
+      "notes": ["年定额、年考核、年补差", "自公布之日起 30 日后施行（公布 2026-04-30）", "两高行业“在到户自来水价基础上加 3 倍征收”，与分档如何叠加原文没写清，工具不代算，请用 --rule-file 自定义", "特种用水指洗车、以自来水为原料的纯净水生产、高尔夫球场等"]
+    },
+    {
+      "id": "baotou", "name": "包头市", "doc": "包水发〔2025〕3号",
+      "url": "https://swj.baotou.gov.cn/zfxxgk/zc/xxyxgfxwjk/202511/t20251111_712373.html",
+      "effective": "2025-02-06", "period": "year", "carry": "none", "verified": "原文",
+      "tiers": {"general": [[0.2, 0.5], [0.4, 1.0], [null, 1.5]], "high": [[0.2, 0.5], [0.3, 1.0], [0.4, 2.0], [null, 3.0]], "special": "general"},
+      "notes": ["年用水 5000 m³ 以上纳入；每年 12-20 前报下年计划建议，水行政主管部门 1-31 前下达", "按年度考核；供水企业次年 1-15 前报实际用水，2-15 前反馈考核结果", "用水计划原则上每年调整 1 次、一般不超过 2 次；单位产品耗水超定额、计量不完善、混用居民水、拖欠加价水费等当年不予调整", "high = 两高一剩及高耗水行业（四档）"]
+    },
+    {
+      "id": "beijing", "name": "北京市", "doc": "北京市城镇非居民用水超定额累进加价实施方案（2018-11 政策解读，2020 年起正式实施）",
+      "url": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcjd/201912/t20191226_3720255.htm",
+      "effective": "2020-01-01", "period": "year", "carry": "none", "verified": "政策解读（2018），现行口径请核实",
+      "tiers": {"general": [[0.2, 1.0], [0.4, 2.0], [null, 3.0]], "high": [[0.2, 2.0], [0.4, 3.0], [null, 4.0]], "special": "general"},
+      "notes": ["以一年为周期核定定额用水量并考核", "加价不包括污水处理费和水资源税", "high = 高耗能、高污染、产能严重过剩行业"]
+    }
+  ]
+}
